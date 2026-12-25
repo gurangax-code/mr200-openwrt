@@ -31,6 +31,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: mr200-v1-openwrt-19.07.10-me909s-test
-          path: openwrt-v19/bin/targets/ramips/mt7620/*mr200*sysupgrade.bin
+          path: openwrt-v19/bin/targets/ramips/mt7620/*ArcherMR200*sysupgrade.bin
           if-no-files-found: error
           retention-days: 14
