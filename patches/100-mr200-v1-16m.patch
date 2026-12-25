@@ -44,7 +44,7 @@
  				nvmem-layout {
 --- a/target/linux/ramips/image/mt7620.mk
 +++ b/target/linux/ramips/image/mt7620.mk
-@@ -1286,13 +1292,13 @@
+@@ -1286,13 +1286,13 @@
  define Device/tplink_archer-mr200
    $(Device/tplink-v2)
    SOC := mt7620a
