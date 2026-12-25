@@ -1,0 +1,66 @@
+--- a/target/linux/ramips/dts/mt7620a_tplink_archer-mr200.dts
++++ b/target/linux/ramips/dts/mt7620a_tplink_archer-mr200.dts
+@@ -123,7 +123,7 @@
+ 			partition@20000 {
+ 				compatible = "tplink,firmware";
+ 				label = "firmware";
+-				reg = <0x20000 0x7b0000>;
++				reg = <0x20000 0xfa0000>;
+ 			};
+ 
+-			partition@7d0000 {
++			partition@fc0000 {
++				label = "reserved";
++				reg = <0xfc0000 0x10000>;
++				read-only;
++			};
++
++			partition@fd0000 {
+ 				label = "rom";
+-				reg = <0x7d0000 0x10000>;
++				reg = <0xfd0000 0x10000>;
+ 				read-only;
+ 
+ 				nvmem-layout {
+@@ -142,16 +150,16 @@
+ 				};
+ 			};
+ 
+-			partition@7e0000 {
++			partition@fe0000 {
+ 				label = "romfile";
+-				reg = <0x7e0000 0x10000>;
++				reg = <0xfe0000 0x10000>;
+ 				read-only;
+ 			};
+ 
+-			partition@7f0000 {
++			partition@ff0000 {
+ 				label = "radio";
+-				reg = <0x7f0000 0x10000>;
++				reg = <0xff0000 0x10000>;
+ 				read-only;
+ 
+ 				nvmem-layout {
+--- a/target/linux/ramips/image/mt7620.mk
++++ b/target/linux/ramips/image/mt7620.mk
+@@ -1,13 +1,13 @@
+ define Device/tplink_archer-mr200
+   $(Device/tplink-v2)
+   SOC := mt7620a
+-  IMAGE_SIZE := 7872k
+-  TPLINK_FLASHLAYOUT := 8MLmtk
++  IMAGE_SIZE := 16000k
++  TPLINK_FLASHLAYOUT := 16Mmtk
+   TPLINK_HWID := 0xd7500001
+   TPLINK_HWREV := 0x4a
+-  IMAGES := sysupgrade.bin
+-  DEVICE_PACKAGES := kmod-mt76x0e kmod-usb2 kmod-usb-net-rndis \
+-	kmod-usb-serial-option adb-enablemodem
++  IMAGES := sysupgrade.bin
++  DEVICE_PACKAGES := kmod-mt76x0e kmod-usb2 kmod-usb-ohci \
++	kmod-usb-net-rndis kmod-usb-net-cdc-ncm kmod-usb-serial-option
+   DEVICE_MODEL := Archer MR200
+   SUPPORTED_DEVICES += mr200
+ endef
+ TARGET_DEVICES += tplink_archer-mr200
