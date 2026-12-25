@@ -1,6 +1,6 @@
 --- a/target/linux/ramips/dts/mt7620a_tplink_archer-mr200.dts
 +++ b/target/linux/ramips/dts/mt7620a_tplink_archer-mr200.dts
-@@ -123,7 +123,7 @@
+@@ -140,7 +140,13 @@
  			partition@20000 {
  				compatible = "tplink,firmware";
  				label = "firmware";
@@ -22,7 +22,7 @@
  				read-only;
  
  				nvmem-layout {
-@@ -142,16 +150,16 @@
+@@ -162,16 +168,16 @@
  				};
  			};
  
@@ -44,7 +44,7 @@
  				nvmem-layout {
 --- a/target/linux/ramips/image/mt7620.mk
 +++ b/target/linux/ramips/image/mt7620.mk
-@@ -1,13 +1,13 @@
+@@ -1286,13 +1292,13 @@
  define Device/tplink_archer-mr200
    $(Device/tplink-v2)
    SOC := mt7620a
