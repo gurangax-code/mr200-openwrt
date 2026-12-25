@@ -24,6 +24,7 @@ jobs:
       - name: Build official OpenWrt 19.07.10
         run: |
           chmod +x ./build-v19.sh
+          export FORCE_UNSAFE_CONFIGURE=1
           ./build-v19.sh
 
       - name: Upload sysupgrade image
