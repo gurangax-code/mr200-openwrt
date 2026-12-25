@@ -20,13 +20,12 @@ from pathlib import Path
 p = Path("tools/firmware-utils/src/mktplinkfw2.c")
 s = p.read_text()
 needle = '\t\t/* terminating entry */'
-entry = """\t\t{
-\t\t\t.id\t\t= "16Mmtk",
-\t\t\t.fw_max_len\t= 0xfa0000,
-\t\t\t.kernel_la\t= 0x80000000,
-\t\t\t.kernel_ep\t= 0x80000000,
-\t\t\t.rootfs_ofs\t= 0x140000,
-\t\t}, {
+entry = """\t\t.id\t\t= "16Mmtk",
+\t\t.fw_max_len\t= 0xfa0000,
+\t\t.kernel_la\t= 0x80000000,
+\t\t.kernel_ep\t= 0x80000000,
+\t\t.rootfs_ofs\t= 0x140000,
+\t}, {
 \t\t/* terminating entry */"""
 if '"16Mmtk"' not in s:
     if needle not in s:
