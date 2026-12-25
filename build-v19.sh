@@ -13,6 +13,28 @@ cd "$OPENWRT_DIR"
 git fetch --tags --depth 1 origin "$TAG"
 git checkout --detach "$TAG"
 
+# OpenWrt 19.07.10's TP-Link MTK image packer lacks a 16 MiB MTK layout.
+# Add one matching this MR200's 16 MiB flash partition map.
+python3 - <<'PY'
+from pathlib import Path
+p = Path("tools/firmware-utils/src/mktplinkfw2.c")
+s = p.read_text()
+needle = '\t\t/* terminating entry */'
+entry = """\t\t{
+\t\t\t.id\t\t= "16Mmtk",
+\t\t\t.fw_max_len\t= 0xfa0000,
+\t\t\t.kernel_la\t= 0x80000000,
+\t\t\t.kernel_ep\t= 0x80000000,
+\t\t\t.rootfs_ofs\t= 0x140000,
+\t\t}, {
+\t\t/* terminating entry */"""
+if '"16Mmtk"' not in s:
+    if needle not in s:
+        raise SystemExit("Cannot locate mktplinkfw2 layout table terminator")
+    s = s.replace(needle, entry, 1)
+p.write_text(s)
+PY
+
 python3 - <<'PY'
 from pathlib import Path
 p = Path("target/linux/ramips/dts/ArcherMR200.dts")
