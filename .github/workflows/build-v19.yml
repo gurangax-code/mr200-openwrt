@@ -2,6 +2,8 @@ name: Build Archer MR200 v1 - OpenWrt 19.07.10 ME909s test
 
 on:
   workflow_dispatch:
+  push:
+    branches: [openwrt-19.07.10-me909s-test]
 
 permissions:
   contents: read
